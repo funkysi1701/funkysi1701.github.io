@@ -1,6 +1,11 @@
 # PR smoke subset of Playwright against a local Hugo server (tests PR changes).
 # Full E2E remains on swa-deploy-nonprod.yml (blog-dev) and playwright.yml (production).
 # Decision for issue #3275: GHA smoke on PRs, not contributor-only local tests.
+#
+# Runs on ubuntu-latest (not ARC k8s): ephemeral self-hosted pods re-apt and
+# re-download Chromium every job; slow CDN/checkout regularly burned a 15m
+# timeout before Hugo even started, and cancelled runs never populated the
+# Playwright browser cache.
 
 name: Playwright smoke (PR)
 
@@ -13,9 +18,7 @@ on:
 
 jobs:
   smoke:
-    runs-on: [self-hosted, k8s]
-    # Setup (checkout + apt --with-deps + Chromium + Hugo image) is ~7–9 min on ARC;
-    # successful runs land near 9 min, so 10 was too tight under cluster variance.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -25,8 +28,6 @@ jobs:
       - name: Load Hugo version
         run: |
           echo "HUGO_VERSION=$(grep HUGO_VERSION .env | cut -d '=' -f2)" >> $GITHUB_ENV
-
-      - uses: ./.github/actions/install-libatomic
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -44,22 +45,13 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+          key: playwright-${{ runner.os }}-shell-${{ steps.playwright-version.outputs.version }}
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright Chromium (headless shell)
         run: |
           set -euo pipefail
-          # Self-hosted images may ship a NodeSource apt source that 403s and
-          # breaks apt-get update inside `playwright install --with-deps`.
-          sudo rm -f /etc/apt/sources.list.d/nodesource* \
-            /etc/apt/sources.list.d/*nodesource*.list \
-            /etc/apt/sources.list.d/*nodesource*.sources 2>/dev/null || true
-          if [ -f /etc/apt/sources.list ]; then
-            sudo sed -i '/deb\.nodesource\.com/d' /etc/apt/sources.list || true
-          fi
-          # Ephemeral ARC pods still need OS deps each job; browser binaries
-          # hit the cache above when the Playwright version is unchanged.
-          npx playwright install --with-deps chromium
+          # Headless shell is enough for CI; skips the full Chrome for Testing zip.
+          npx playwright install --with-deps --only-shell chromium
 
       - name: Start Hugo server
         run: |
@@ -92,6 +84,7 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:1313
           CI: "true"
+
       - name: Stop Hugo server
         if: always()
         run: docker rm -f hugo-smoke || true
