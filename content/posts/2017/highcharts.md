@@ -29,9 +29,11 @@ High Charts is a javascript library that allows graphs and charts to easily be a
 
 A chart like this can easily be added with a few lines of html and javascript.
 
+<!--more-->
+
 ```html
-<script src="https://code.highcharts.com/highcharts.js">
-<script src="https://code.highcharts.com/modules/exporting.js">
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
 <div id="container"></div>
 ```
 
