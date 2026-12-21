@@ -1,8 +1,8 @@
 +++
 title = "Lambda vs Functions: AWS and Azure"
-date = "2026-10-16T12:00:00Z"
+date = "2026-12-21T12:00:00Z"
 year = "2026"
-month = "2026-10"
+month = "2026-12"
 author = "funkysi1701"
 authorTwitter = "funkysi1701"
 cover = "/images/2026/lambda-vs-azure-functions.jpg"
@@ -10,7 +10,7 @@ images = ['/images/2026/lambda-vs-azure-functions.jpg']
 tags = ["Azure", "AWS", "Serverless", "DotNet", "Cloud", "DevOps"]
 categories = ["tech"]
 keywords = ["AWS Lambda", "Azure Functions", "serverless", "FaaS", "cloud comparison", ".NET"]
-description = "I've used both AWS Lambda and Azure Functions. Here's how they compare on pricing, triggers, cold starts, .NET, and when I'd pick each."
+description = "I've used Azure Functions for years and AWS Lambda at work. How they package .NET, where each hurts, and when I would pick one."
 showFullContent = false
 readingTime = true
 copyright = false
@@ -19,157 +19,147 @@ draft = false
 aliases = [
     "/lambda-vs-azure-functions",
     "/posts/lambda-vs-azure-functions",
-    "/posts/2026/10/16/lambda-vs-azure-functions",
-    "/2026/10/16/lambda-vs-azure-functions"
+    "/posts/2026/12/21/lambda-vs-azure-functions",
+    "/2026/12/21/lambda-vs-azure-functions"
 ]
 +++
 
-I have been writing [Azure Functions](/posts/2017/azure-functions/) since the portal-first days, and I have used AWS Lambda enough that the differences surprise me every time I switch. After [comparing ACR and ECR](/posts/2026/acr-vs-ecr/), it felt fair to do the same for the serverless compute pair: **AWS Lambda** and **Azure Functions**.
+I have been writing [Azure Functions](/posts/2017/azure-functions/) since the portal-first days. At work we are looking at AWS Lambda as part of some foundation work. I gave a tech talk on that recently. This is the write-up: what serverless buys you, how Azure Functions and AWS Lambda package .NET differently, where each one hurts, and how I think about choosing. It is a comparison, not a migration mandate.
 
-## The basics
+After [comparing ACR and ECR](/posts/2026/acr-vs-ecr/), the serverless pair was the obvious follow-up. Side projects such as [Episode Atlas](https://www.episodeatlas.com/) still sit on Functions next to Blazor and Cosmos. Lambda shows up where the rest of the stack is already AWS.
 
-Both are **Functions as a Service**: you deploy code, the platform scales it, and you pay for what runs. Triggers wire them to HTTP, queues, timers, storage, and event buses. You can write them in several languages; for me that usually means **C#** / .NET.
+## From a box to a contract
 
-### AWS Lambda
+For a long time, running software meant owning a box. You patched the OS, renewed certificates, sized capacity for the worst Tuesday in November, and paid for CPU and memory whether anyone was clicking or not. Cloud VMs made the hardware someone else's problem. Plenty of teams kept the same mental model: a long-lived process, always on, sized for peak.
 
-- Event-driven compute with a hard focus on short-lived handlers
-- Deep ties to API Gateway, SQS, SNS, EventBridge, S3, and DynamoDB
-- Packaging options: zip, container image, or Lambda layers
-- Scales to zero; concurrency and reserved capacity are first-class ideas
+Serverless is not "no servers". It is a different contract. You ship small units of code tied to events. The platform runs them, scales them, and looks after the execution environment. You still own security, data, failure modes, and observability. You stop looking after the machine as the default answer for every workload.
 
-### Azure Functions
+Always-on hosting made sense for a long time. The trade-offs are familiar:
 
-- Event-driven compute built around Function Apps and a shared host
-- Deep ties to Azure Storage, Service Bus, Event Hubs, Cosmos DB, and Static Web Apps
-- Hosting plans: Consumption, Flex Consumption, Premium, and Dedicated (App Service)
-- Scales to zero on Consumption; Premium keeps warm instances when you pay for them
+- **Idle cost.** You pay 24/7 when traffic is spiky, or quiet overnight.
+- **Capacity guessing.** Size for peak, or pay for headroom you hope you need.
+- **Operational toil.** Patches, runtime upgrades, and on-call for "the server".
 
-Side projects like [Episode Atlas](https://www.episodeatlas.com/) sit happily on Azure Functions next to Blazor and Cosmos. Work that already lives on AWS tends to land on Lambda next to API Gateway and SQS. Same pattern as registries: pick the peer that matches where the rest of the stack already runs.
+Serverless answers with event-driven execution (HTTP, queues, timers, blobs, streams), elastic scale, often including scale-to-zero on consumption models, and a managed runtime. You deploy smaller handlers instead of babysitting a machine.
 
-## Hosting and pricing shape
+What you do not hand over is engineering judgement. Handlers should be stateless. State lives in databases, caches, and queues. Async work needs idempotency and a retry story. Scale-to-zero does not mean your VPC, messaging, or data layer stops costing money.
 
-Pricing moves, so treat numbers as shape rather than a quote. What matters is **how** you get billed.
+## Azure Functions: one app, many triggers
 
-### Azure Functions
+In Azure, a Function App is the host. Many functions share configuration, storage, a hosting plan, and monitoring. Each function is an entry point, a trigger (HTTP, queue, timer, blob, and so on), and optional bindings that wire inputs and outputs without a pile of glue code.
 
-- **Consumption / Flex Consumption**: pay per execution and resource consumption; scales to zero
-- **Premium**: always-on instances, VNet integration, no cold start tax in the same way—higher baseline cost
-- **Dedicated**: runs on an App Service plan you already pay for
+For modern .NET I use the isolated worker model. It is a plain .NET process. HTTP feels close to ASP.NET. Locally I use `local.settings.json` and Azure Functions Core Tools (`func start`). Managed identity is how the app reaches other Azure resources.
 
-For tiny personal APIs, Consumption is usually the right starting point. Premium is what I reach for when cold starts or private networking stop being theoretical.
+You deploy an app. Azure connects events to functions inside it. Bindings save the boilerplate.
 
-### AWS Lambda
+That is why a personal API with one HTTP endpoint and a timer still feels comfortable on Functions. Consumption or Flex Consumption is usually enough. Premium is what I reach for when cold starts or private networking stop being theoretical. Dedicated means it is just running on an App Service plan you already pay for.
 
-- Pay for requests and duration (GB-seconds), with a free tier that still covers a lot of hobby traffic
-- No “Function App” style shared plan by default—each function (or function group) is its own unit
-- Provisioned concurrency if you need warm capacity; you pay for that reservation whether traffic arrives or not
+## AWS Lambda: many small artifacts
 
-**Winner for small side projects**: often Lambda’s free tier and simple pay-per-use, unless you are already deep in Azure and the Functions + Storage account is free enough in practice.
+On AWS, one Lambda is its own deployable unit. A zip (or a container image), a handler entry point (`Assembly::Type::Method`), and an execution role in IAM. Triggers are separate resources: API Gateway routes, SQS subscriptions, EventBridge rules, stream mappings. On our team those live in Terraform.
 
-**Winner for Azure-native apps**: Functions on Consumption or Flex, especially when Static Web Apps, Key Vault, and managed identity are already in the picture.
+You deploy many small artifacts and wire each route and trigger in infrastructure. The handler stays thin.
 
-## Triggers and integration
+Adding one HTTP endpoint shows the cultural difference. On Azure: a new function class, publish the app, maybe an APIM policy. On AWS: a new `lambda/*_dotnet` project, register it in the build scripts, extend the Lambda and API Gateway Terraform, and build the zips before `terraform plan`. HTTP APIs feel "more Terraform". The .NET is not harder. Each integration is a first-class resource.
 
-### Lambda
+.NET support itself is solid, including native AOT and trimmed packages when the zip or the cold start pushes you that way. The mental model is still handler plus bootstrap, unless you deliberately put a web framework on top. Container images exist on both sides when a zip limit or a native dependency gets awkward.
 
-HTTP usually means **API Gateway** or **Function URLs**. Queues and topics are SQS/SNS. Schedules are EventBridge rules. Auth, throttling, and custom domains often live one hop away from the function itself.
+Business logic and auth libraries can be shared. What diverges is the host contract and how you deploy.
 
-That split is powerful and slightly noisy. You learn a small constellation of services, not one “HTTP trigger” checkbox.
+## Same runtime, different packaging
 
-### Azure Functions
+Both platforms run short-lived .NET handlers. At a glance the handler code looks very similar. What changes is how much structure sits around each one.
 
-HTTP, timer, queue, blob, Event Hub, Service Bus, and Cosmos change-feed bindings are first-class in the Functions model. Bindings reduce glue code: attribute a parameter and the host injects the message or blob.
+| | Azure Functions | AWS Lambda |
+| --- | --- | --- |
+| Deploy unit | Function App (many functions) | One Lambda per function |
+| HTTP | Routes on the app, or APIM | API Gateway integration |
+| Handler contract | `HttpTrigger`, bindings | API Gateway v2 proxy types |
+| Auth at the edge | APIM, Easy Auth, or keys | JWT authorizer on the HTTP API |
+| Auth in the app | Middleware, `[Authorize]` | Shared auth libraries in the handler |
+| IaC mental model | App, plan, and storage | API, each Lambda, role, and zip |
+| Local dev | `func start` | Aspire, containers, emulators |
+| Warm capacity | Premium / always ready | Provisioned concurrency |
+| Scale to zero | Consumption and Flex | Yes |
+| Private networking | VNet integration (Premium and above) | VPC configuration |
 
-For a .NET developer who wants an HTTP endpoint and a timer in one Function App, Azure still feels more “batteries included”. Lambda feels more “compose AWS primitives”.
+Pricing moves, so treat money as shape rather than a quote. Lambda bills requests and GB-seconds, and the free tier still covers a lot of hobby traffic. You pay extra if you reserve provisioned concurrency. Functions on Consumption or Flex bill per execution, with a storage account in the picture. Premium buys warm instances and VNet, and a higher baseline. There is no shared "Function App plan" on Lambda. Each function is its own unit.
 
-**Winner**: Azure Functions for binding-heavy .NET apps; Lambda when the surrounding AWS event fabric is already the source of truth.
+For a tiny side project I often start on whichever cloud the rest of the app already uses. Lambda's free tier is hard to beat in isolation. Functions win when Static Web Apps, Key Vault, and managed identity are already there.
 
-## Languages, .NET, and packaging
+## What I showed in the talk
 
-Both support Node, Python, Java, Go (Lambda more naturally), and .NET.
+Same behaviour on both sides, deployed with Terraform, then clicked through in each portal. Not a hello-world HTTP sample. The shapes engineers actually argue about:
 
-As a C# developer:
+- `GET /random-number` — a random integer from 1 to 1,000,000
+- `GET /random-weather` — a random forecast from a fixed list
+- A schedule — code runs on a cron
+- A queue message — code runs when a message arrives
+- A blob or object created — code runs when a file lands
 
-- **Azure Functions** isolated-worker model is the path I use now. It feels like a normal .NET host with triggers bolted on.
-- **Lambda** .NET support is solid—especially with the native AOT and trimmed packaging work Amazon has pushed—but the mental model is still “handler + bootstrap”, not “ASP.NET-shaped host”, unless you deliberately put a web framework on top.
+In the Azure portal that is one Function App with several functions underneath. HTTP sits under `/api/…`. Queue, timer, and blob triggers are siblings. Logs go to Application Insights.
 
-Container images work on both. Lambda’s container support is useful when the zip limit or native dependencies get awkward. Azure Functions containers fit naturally if you already deploy images to ACR.
+In the AWS console each Lambda is its own resource. HTTP goes through API Gateway (an invoke URL, and no `/api` prefix in this demo). Queue, schedule, and S3 are separate functions, with CloudWatch logs on each.
 
-**Winner for day-to-day .NET**: Azure Functions, for me. **Winner when the org is AWS-first**: Lambda—do not fight the platform.
+Locally, Aspire orchestrated Azure Functions Core Tools, Lambda test tooling, and a small compare UI so both platforms could be hit side by side. OpenTelemetry in the Aspire dashboard is a useful way to explain distributed debugging before anyone is staring at two portals. SAM and CDK remain the usual AWS-native alternatives when you are not already in Terraform. Outside AWS-shaped CI, you still install a CLI and wire credentials yourself. Same friction I hit with [ECR](/posts/2026/acr-vs-ecr/).
 
-## Cold starts and scaling
+## Problems that do not go away
 
-Cold starts are the perennial serverless tax.
+Serverless removes server toil. It does not remove distributed-systems risk. On both clouds:
 
-- **Lambda**: cold starts vary by runtime and package size. Provisioned concurrency buys warmth. SnapStart helps some managed runtimes.
-- **Azure Functions**: Consumption can chill; Premium / always-ready instances trade money for predictability. Flex Consumption sits between classic Consumption and Premium for many workloads.
+- **Cold starts.** .NET after idle is still a tax. On Lambda, smaller packages help, provisioned concurrency buys warmth, and SnapStart (from .NET 8) can resume from a snapshot if you recreate connections and anything unique after restore. On Functions, Consumption can chill, Premium always-ready instances trade money for predictability, and Flex Consumption sits between them. If the API must answer in tens of milliseconds on a quiet endpoint, budget for warm capacity.
+- **Stateless discipline.** An in-memory session or cache is the wrong default unless you externalise it.
+- **Timeouts.** Long work belongs in a queue, in chunks, or in a container.
+- **Distributed debugging.** Gateway, function, and downstream service need correlation IDs. Otherwise you get two portals and no story.
+- **Platform shape.** You adapt to triggers, limits, and packaging. You do not get a long-lived ASP.NET host on a box you fully control.
 
-Neither platform “solves” cold starts for free. If your API must reply in tens of milliseconds on a quiet endpoint, budget for warm capacity or stop pretending serverless is free.
+Azure-shaped friction I keep meeting: consumption-plan cold starts, VNet integration getting fiddly, and the cost of Premium once you decide always-ready is worth it.
 
-For chatty internal tools and webhooks that tolerate a short pause, both are fine. For a public API with tight latency SLOs, measure before you commit—and be willing to pay for warm instances.
+AWS-shaped friction: more IaC per HTTP route, a handler string and CPU architecture that must match the zip you actually deployed, IAM (including PassRole in a sandbox), and JWT that has to make sense at the gateway and again inside the function.
 
-## Local development and tooling
+Serverless is the wrong default when the load is steady, high, and predictable on one monolith. App Service, ECS, or an always-on container is often simpler and cheaper. Same for long-running workflows, heavy sustained CPU, or a large WebSocket fan-out. At work we use Lambda and ECS together. Serverless is one tool in the box.
 
-### Azure Functions
+For a chatty internal webhook that can tolerate a short pause, both are fine. For a public API with a tight latency SLO, measure before you commit.
 
-- `func` Core Tools and Visual Studio / VS Code tooling are mature
-- Local settings mirror `local.settings.json`; Azurite covers storage emulators
-- Deploy from VS, Core Tools, GitHub Actions, or Azure DevOps with little ceremony
+## What I actually reach for
 
-### AWS Lambda
+### Azure Functions when
 
-- SAM, CDK, and the AWS Toolkit cover most flows
-- Local invoke and containers work; API Gateway emulation is “good enough” until it is not
-- Deploy stories are excellent inside AWS-native pipelines; outside AWS CI you install the CLI and wire credentials yourself (same friction I hit with [ECR](/posts/2026/acr-vs-ecr/))
+- Many triggers should share one app's config, identity, and logs
+- The team and the identity stack are Azure-native (Entra, APIM, managed identity)
+- Bindings would cut boilerplate you would otherwise write
+- Application Insights end to end is the path you already operate
+- The app already sits next to Static Web Apps, Cosmos, Service Bus, or Key Vault
+- You want Premium for VNet or predictable warm instances
 
-**Winner**: Azure Functions if your editor life is Visual Studio or you live in Azure DevOps. Lambda if SAM/CDK is already how the team ships everything else.
+### Lambda when
 
-## Feature snapshot
+- You want fine-grained routes, per-function IAM, and a mix of public and VPC exposure
+- Infrastructure is already AWS, and Terraform (or SAM/CDK) is how change ships
+- The event sources are SQS, EventBridge, or S3, and API Gateway or a function URL is an acceptable front door
+- CloudFront, WAF, and an HTTP API are the edge you actually want
 
-| Feature | AWS Lambda | Azure Functions |
-|---------|------------|-----------------|
-| Scale to zero | Yes | Yes (Consumption / Flex) |
-| HTTP entry | API Gateway / Function URL | HTTP trigger (bindings) |
-| Warm capacity | Provisioned concurrency | Premium / always ready |
-| VNet / private access | VPC config | VNet integration (Premium+) |
-| .NET experience | Strong | Strongest for me |
-| Bindings / glue | SDK + event sources | First-class bindings |
-| Free tier / hobby cost | Generous free tier | Consumption can be very cheap |
-| Org fit | AWS event fabric | Azure + Entra + SWA |
+### Either when
 
-## What I actually choose
+- The job is a thin webhook or a nightly timer
+- You measure cold starts and cost instead of arguing from a blog post, including this one
 
-### Choose Azure Functions if
+The useful question is which operational model the team can understand, automate, and support for the work in front of them. Match the cloud you are already paying for, then optimise. Multi-cloud "just because" usually costs more in cognitive load than it saves in invoice line items. Same advice as ACR and ECR.
 
-- The app already sits in Azure (Static Web Apps, Cosmos, Service Bus, Key Vault)
-- You want binding-driven .NET with minimal glue
-- Your team’s muscle memory is Portal, `func`, and Azure Pipelines
-- You need Premium features: VNet, predictable warm instances, longer execution
+## What I would remember
 
-### Choose AWS Lambda if
+1. We moved from owning servers to owning smaller units of code. Serverless trades machine ops for a platform contract. You still design for failure, security, and data.
+2. Azure Functions and AWS Lambda solve the same class of problem with different packaging. An app host with bindings, or separate functions, roles, and API integrations in IaC. The portal demo makes that obvious in five minutes. The code looks similar. The deploy does not.
+3. Cold starts, observability, and auth do not disappear. They need a decision, not a hope.
 
-- The event sources are already SQS, SNS, EventBridge, or S3
-- You want pay-per-use with a strong free tier and no Function App plan to reason about
-- The team deploys with SAM or CDK
-- You are fine composing API Gateway (or Function URLs) as a separate piece
-
-### Either is fine if
-
-- The function is a thin webhook or nightly timer
-- You measure cold starts and cost instead of arguing from blog posts (including this one)
-
-## Conclusion
-
-Lambda and Azure Functions solve the same problem with different gravity wells. Azure wins for me when the rest of the solution is Microsoft-shaped and I want bindings plus a familiar .NET host. Lambda wins when the work is already on AWS and the surrounding services are the product.
-
-Same advice as ACR vs ECR: **match the cloud you are already paying for**, then optimise. Multi-cloud “just because” usually costs more in cognitive load than it saves in invoice line items.
-
-What have you shipped on Lambda or Functions lately—and what made you pick one? Tell me in the comments.
+What have you shipped on Lambda or Functions lately, and which packaging annoyed you more? Tell me in the comments.
 
 ## Resources
 
 - [Azure Functions documentation](https://learn.microsoft.com/en-us/azure/azure-functions/)
-- [AWS Lambda documentation](https://docs.aws.amazon.com/lambda/)
+- [Azure Functions isolated worker model](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide)
 - [Azure Functions hosting plans](https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale)
-- [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
 - [Azure Functions pricing](https://azure.microsoft.com/en-gb/pricing/details/functions/)
+- [AWS Lambda documentation](https://docs.aws.amazon.com/lambda/)
+- [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/)
+- [Working with API Gateway and Lambda](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html)
