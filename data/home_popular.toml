@@ -8,16 +8,16 @@ title = "NDC London 2026"
 url = "/posts/2026/ndc-london-2026/"
 
 [[items]]
-title = ".NET 5 to 10: features per release"
-url = "/posts/2026/dotnet-5-to-10-features/"
-
-[[items]]
 title = "Merge two Git projects, keep history"
 url = "/posts/2025/merge-two-projects-into-one/"
 
 [[items]]
-title = "Signal Diff CLI for coding agents"
-url = "/posts/2026/signal-diff-cli/"
+title = "Top electricity-consuming devices"
+url = "/posts/2024/top-electricity-devices/"
+
+[[items]]
+title = "Reflecting on 2024, goals for 2025"
+url = "/posts/2024/end-of-year/"
 
 [[items]]
 title = "Automate develop to main pull requests"
