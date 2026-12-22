@@ -69,9 +69,27 @@ jobs:
             echo "CODECOV_TOKEN not set; skipping Codecov upload."
             exit 0
           fi
-          curl -sSfL https://uploader.codecov.io/latest/linux/codecov -o codecov
-          chmod +x codecov
-          ./codecov -t "$CODECOV_TOKEN" -f ./coverage/page-coverage.lcov -F page-coverage -n page-coverage || true
+          if ! command -v gpg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y gnupg
+          fi
+          CODEC_DIR="$(mktemp -d)"
+          export GNUPGHOME="${CODEC_DIR}/gnupg"
+          mkdir -p "${GNUPGHOME}"
+          chmod 700 "${GNUPGHOME}"
+          curl -sSfL https://keybase.io/codecovsecops/pgp_keys.asc | gpg --batch --yes --import
+          FINGERPRINT="$(gpg --batch --with-colons --fingerprint 806BB28AED779869 | awk -F: '/^fpr:/ { print $10; exit }')"
+          if [ "${FINGERPRINT}" != "27034E7FDB850E0BBC2C62FF806BB28AED779869" ]; then
+            echo "Unexpected Codecov PGP fingerprint: ${FINGERPRINT}"
+            exit 1
+          fi
+          curl -sSfL https://uploader.codecov.io/latest/linux/codecov -o "${CODEC_DIR}/codecov"
+          curl -sSfL https://uploader.codecov.io/latest/linux/codecov.SHA256SUM -o "${CODEC_DIR}/codecov.SHA256SUM"
+          curl -sSfL https://uploader.codecov.io/latest/linux/codecov.SHA256SUM.sig -o "${CODEC_DIR}/codecov.SHA256SUM.sig"
+          gpg --batch --verify "${CODEC_DIR}/codecov.SHA256SUM.sig" "${CODEC_DIR}/codecov.SHA256SUM"
+          (cd "${CODEC_DIR}" && sha256sum -c codecov.SHA256SUM)
+          chmod +x "${CODEC_DIR}/codecov"
+          "${CODEC_DIR}/codecov" -t "$CODECOV_TOKEN" -f ./coverage/page-coverage.lcov -F page-coverage -n page-coverage || true
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
