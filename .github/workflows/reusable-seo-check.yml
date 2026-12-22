@@ -38,7 +38,7 @@ jobs:
           fi
 
       - name: Run Signal Diff crawl
-        uses: funkysi1701/signal-diff-action@v1.10
+        uses: funkysi1701/signal-diff-action@22189476ca59bb1efb9159abb903cbad2a46bf42 # v1.10
         with:
           api_base_url: ${{ secrets.SIGNALDIFF_API_BASE_URL }}
           api_key: ${{ secrets.SIGNALDIFF_CI_API_KEY }}
