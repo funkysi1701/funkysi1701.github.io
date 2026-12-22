@@ -35,10 +35,12 @@ jobs:
           echo "HUGO_VERSION=$(grep HUGO_VERSION .env | cut -d '=' -f2)" >> "$GITHUB_ENV"
 
       - name: Build Hugo site
+        env:
+          HUGO_ENVIRONMENT: ${{ inputs.hugo_environment }}
         run: |
           set -euo pipefail
           EXTRA_FLAGS=()
-          if [ "${{ inputs.hugo_environment }}" = "development" ]; then
+          if [ "${HUGO_ENVIRONMENT}" = "development" ]; then
             # blog-dev only: include future-dated posts for preview
             EXTRA_FLAGS+=(--buildFuture)
           fi
@@ -47,7 +49,7 @@ jobs:
             -w /src \
             -u "$(id -u):$(id -g)" \
             "floryn90/hugo:${HUGO_VERSION}-ext-alpine" \
-            --minify --environment "${{ inputs.hugo_environment }}" --noBuildLock \
+            --minify --environment "${HUGO_ENVIRONMENT}" --noBuildLock \
             "${EXTRA_FLAGS[@]}"
 
       - name: Copy staticwebapp.config.json to public
@@ -66,9 +68,10 @@ jobs:
 
       - name: Wait for sitemap after deploy
         if: inputs.wait_sitemap_url != ''
+        env:
+          SITEMAP_URL: ${{ inputs.wait_sitemap_url }}
         run: |
           set -euo pipefail
-          SITEMAP_URL="${{ inputs.wait_sitemap_url }}"
           READY=0
           for i in $(seq 1 36); do
             HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$SITEMAP_URL" || echo "000")
