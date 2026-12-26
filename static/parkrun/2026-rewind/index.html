@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131d">
+  <meta name="description" content="Simon’s 2026 parkrun rewind: 29 visits, 13 completed challenges, two milestones, nine volunteer role credits and a 34:11 PB.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 parkrun rewind — Simon Foster">
+  <meta property="og:description" content="29 parkrun visits, eight venues, 13 completed challenges, two milestones and a 34:11 PB.">
+  <meta property="og:url" content="https://www.funkysi1701.com/parkrun/2026-rewind/">
+  <title>2026 parkrun rewind — Simon Foster</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #11131d;
+      color: #f7f5ef;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #f7f5ef;
+      --muted: #b7b7c3;
+      --surface: #1c1e2b;
+      --lime: #d7ff4f;
+      --pink: #ff6b9a;
+      --blue: #77dcff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgb(101 67 255 / 28%), transparent 31rem),
+        radial-gradient(ellipse at 91% 36%, rgb(255 107 154 / 15%), transparent 28rem),
+        #11131d;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100% - 32px, 1060px);
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .topline, .section-heading, .source-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .edition {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 28px 0 18px;
+      padding: clamp(30px, 7vw, 78px);
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 30px;
+      background: linear-gradient(125deg, #5529b8 0%, #bd386f 50%, #f07d3b 100%);
+      box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -85px;
+      bottom: -180px;
+      width: 430px;
+      height: 430px;
+      border: 68px solid rgb(255 255 255 / 10%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      font-size: .8rem;
+      font-weight: 850;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 770px;
+      margin: 0;
+      font-size: clamp(3.2rem, 11vw, 7.6rem);
+      font-weight: 950;
+      letter-spacing: -.085em;
+      line-height: .88;
+    }
+
+    .hero-copy {
+      max-width: 530px;
+      margin: 26px 0 0;
+      color: #fff8f4;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      line-height: 1.55;
+    }
+
+    .hero-total {
+      display: flex;
+      align-items: baseline;
+      gap: 13px;
+      margin-top: 40px;
+    }
+
+    .hero-total strong {
+      color: var(--lime);
+      font-size: clamp(4.5rem, 12vw, 8rem);
+      font-weight: 950;
+      letter-spacing: -.09em;
+      line-height: .85;
+    }
+
+    .hero-total span {
+      max-width: 150px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .stat, .panel {
+      border: 1px solid rgb(255 255 255 / 9%);
+      border-radius: 22px;
+      background: var(--surface);
+    }
+
+    .stat { min-height: 154px; padding: 22px; }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--lime);
+      font-size: clamp(2.6rem, 7vw, 4.3rem);
+      font-weight: 950;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .stat:nth-child(2) strong { color: var(--pink); }
+    .stat:nth-child(3) strong { color: var(--blue); }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .panel { padding: clamp(20px, 4vw, 32px); }
+
+    .section-heading {
+      margin-bottom: 20px;
+      align-items: baseline;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section-heading span, .small-note {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .chart {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+      gap: clamp(4px, 1.3vw, 12px);
+      height: 178px;
+      padding-top: 8px;
+      border-bottom: 1px solid rgb(255 255 255 / 20%);
+    }
+
+    .month {
+      display: grid;
+      height: 100%;
+      min-width: 0;
+      grid-template-rows: 1em minmax(0, 1fr) 1em;
+      justify-items: center;
+      gap: 7px;
+    }
+
+    .month b {
+      align-self: end;
+      color: var(--ink);
+      font-size: .72rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 38px;
+      height: var(--bar-height);
+      min-height: 3px;
+      align-self: end;
+      border-radius: 8px 8px 2px 2px;
+      background: linear-gradient(180deg, var(--lime), #79d99b);
+    }
+
+    .month:nth-child(3n + 2) .bar { background: linear-gradient(180deg, #ffae5d, var(--pink)); }
+    .month:nth-child(3n) .bar { background: linear-gradient(180deg, var(--blue), #668cff); }
+    .month.zero .bar { background: #444653; }
+
+    .month small {
+      align-self: start;
+      color: var(--muted);
+      font-size: .67rem;
+    }
+
+    .chart-caption {
+      margin: 36px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .pb-panel {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #303329, #1d2027 70%);
+    }
+
+    .pb-time {
+      display: block;
+      margin: 18px 0 7px;
+      color: var(--lime);
+      font-size: clamp(3.7rem, 9vw, 6rem);
+      font-weight: 950;
+      letter-spacing: -.09em;
+      line-height: .9;
+      white-space: nowrap;
+    }
+
+    .pb-label {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .pb-details {
+      margin: 23px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid rgb(255 255 255 / 13%);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .pb-details small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .progress-panel {
+      margin-top: 14px;
+      background: linear-gradient(115deg, #202f39, #28243a);
+    }
+
+    .pace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pace-card {
+      min-height: 150px;
+      padding: 18px;
+      border: 1px solid rgb(255 255 255 / 8%);
+      border-radius: 16px;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .pace-label {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pace-card strong {
+      display: block;
+      margin: 10px 0 7px;
+      color: var(--blue);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 950;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .pace-card--record strong { color: var(--lime); }
+
+    .pace-card p, .pace-caveat {
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+
+    .pace-caveat { margin-top: 14px; }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .volunteer-panel { background: linear-gradient(145deg, #452344, #241d2a 74%); }
+    .volunteer-count {
+      display: block;
+      margin: 8px 0;
+      color: var(--pink);
+      font-size: 3.5rem;
+      font-weight: 950;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .volunteer-panel p, .runway-panel p, .venue-panel p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+
+    .role-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .role-breakdown li {
+      flex: 1 1 82px;
+      padding: 9px;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 6%);
+    }
+
+    .role-breakdown strong {
+      display: block;
+      color: var(--pink);
+      font-size: 1.15rem;
+    }
+
+    .role-breakdown span {
+      display: block;
+      color: var(--muted);
+      font-size: .68rem;
+      line-height: 1.3;
+    }
+
+    .dates {
+      margin-top: 17px;
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 750;
+    }
+
+    .venue-panel strong, .runway-panel strong {
+      display: block;
+      margin-top: 14px;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .venue-panel .big-stat {
+      color: var(--blue);
+      font-size: 3.5rem;
+      font-weight: 950;
+      letter-spacing: -.08em;
+      line-height: 1;
+    }
+
+    .runway-panel { background: linear-gradient(145deg, #263750, #1c202b 74%); }
+    .runway-panel .distance { color: var(--blue); }
+
+    .course-note {
+      margin-top: 14px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: linear-gradient(100deg, #29283a, #202c33);
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .course-note strong { color: var(--ink); }
+
+    .challenge-panel {
+      margin-top: 14px;
+      background: linear-gradient(130deg, #253345, #29243a 70%);
+    }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .challenge-metric {
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid rgb(255 255 255 / 8%);
+      border-radius: 15px;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .challenge-metric strong {
+      display: block;
+      color: var(--lime);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 950;
+      letter-spacing: -.07em;
+      line-height: 1;
+    }
+
+    .challenge-metric:nth-child(2) strong { color: var(--pink); }
+    .challenge-metric:nth-child(3) strong { color: var(--blue); }
+    .challenge-metric:nth-child(4) strong { color: #ffae5d; }
+
+    .challenge-metric span {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .challenge-highlight {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .challenge-highlight strong { color: var(--ink); }
+
+    footer {
+      margin-top: 22px;
+      padding: 0 4px;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.6;
+    }
+
+    .source-row { align-items: flex-start; }
+    .sources { max-width: 760px; }
+    footer a { color: var(--ink); text-underline-offset: 3px; }
+
+    .print-button {
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 750;
+    }
+
+    .print-button:hover { background: rgb(255 255 255 / 9%); }
+    :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+    @media (max-width: 720px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .pace-grid { grid-template-columns: 1fr; }
+      .lower-grid { grid-template-columns: 1fr 1fr; }
+      .challenge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .runway-panel { grid-column: 1 / -1; }
+      .stats { gap: 8px; }
+      .stat { min-height: 132px; padding: 16px; }
+      .stat span { font-size: .76rem; }
+      .source-row { flex-direction: column; }
+    }
+
+    @media (max-width: 430px) {
+      .page { width: min(100% - 20px, 1060px); padding-top: 20px; }
+      .hero { border-radius: 22px; }
+      .topline { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:last-child { grid-column: 1 / -1; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .runway-panel { grid-column: auto; }
+      .chart { gap: 3px; }
+      .month small { font-size: .58rem; }
+    }
+
+    @media print {
+      :root { color-scheme: light; --ink: #181824; --muted: #4e5060; --surface: #f1f0f5; }
+      body { background: #fff; color: var(--ink); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .page { width: 100%; padding: 0; }
+      .hero, .panel, .stat, .course-note { break-inside: avoid; }
+      .hero { box-shadow: none; }
+      .print-button { display: none; }
+      footer { color: #4e5060; }
+      footer a { color: #181824; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand">Simon Foster <span aria-hidden="true">·</span> parkrun rewind</div>
+      <div class="edition">2026 edition <span aria-label="updated through 26 December">· updated 26 Dec</span></div>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">A year of Saturday mornings</p>
+      <h1>Showed<br>up again.</h1>
+      <p class="hero-copy">Twenty-nine parkrun visits, a handful of new start lines and three mornings walking at the back so nobody was left behind.</p>
+      <div class="hero-total">
+        <strong>29</strong>
+        <span>parkrun visits in 2026</span>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="2026 highlights">
+      <div class="stat">
+        <strong>26</strong>
+        <span>timed 5K results<br>volunteer shifts excluded</span>
+      </div>
+      <div class="stat">
+        <strong>9</strong>
+        <span>volunteer role credits<br>all-time profile total</span>
+      </div>
+      <div class="stat">
+        <strong>8</strong>
+        <span>different parkrun venues visited</span>
+      </div>
+    </section>
+
+    <div class="feature-grid">
+      <section class="panel" aria-labelledby="month-heading">
+        <div class="section-heading">
+          <h2 id="month-heading">The Saturdays kept coming</h2>
+          <span>parkrun visits by month</span>
+        </div>
+        <div class="chart" role="img" aria-label="Monthly parkrun visits: January 5, February 1, March 1, April 3, May 2, June 0, July 3, August 4, September 3, October 2, November 3, December 2.">
+          <div class="month"><b>5</b><div class="bar" style="--bar-height:100%"></div><small>Jan</small></div>
+          <div class="month"><b>1</b><div class="bar" style="--bar-height:20%"></div><small>Feb</small></div>
+          <div class="month"><b>1</b><div class="bar" style="--bar-height:20%"></div><small>Mar</small></div>
+          <div class="month"><b>3</b><div class="bar" style="--bar-height:60%"></div><small>Apr</small></div>
+          <div class="month"><b>2</b><div class="bar" style="--bar-height:40%"></div><small>May</small></div>
+          <div class="month zero"><b>0</b><div class="bar" style="--bar-height:3%"></div><small>Jun</small></div>
+          <div class="month"><b>3</b><div class="bar" style="--bar-height:60%"></div><small>Jul</small></div>
+          <div class="month"><b>4</b><div class="bar" style="--bar-height:80%"></div><small>Aug</small></div>
+          <div class="month"><b>3</b><div class="bar" style="--bar-height:60%"></div><small>Sep</small></div>
+          <div class="month"><b>2</b><div class="bar" style="--bar-height:40%"></div><small>Oct</small></div>
+          <div class="month"><b>3</b><div class="bar" style="--bar-height:60%"></div><small>Nov</small></div>
+          <div class="month"><b>2</b><div class="bar" style="--bar-height:40%"></div><small>Dec</small></div>
+        </div>
+        <p class="chart-caption">Eleven months with a finish line. August was the busiest: four visits.</p>
+      </section>
+
+      <section class="panel pb-panel" aria-labelledby="pb-heading">
+        <div>
+          <div class="section-heading">
+            <h2 id="pb-heading">The fastest lap</h2>
+            <span>personal best</span>
+          </div>
+          <span class="pb-time">34:11</span>
+          <span class="pb-label">5 kilometres</span>
+        </div>
+        <p class="pb-details">Vermuyden Way <small>15 August 2026 · the year’s quickest parkrun</small></p>
+      </section>
+    </div>
+
+    <section class="panel progress-panel" aria-labelledby="progress-heading">
+      <div class="section-heading">
+        <h2 id="progress-heading">Getting quicker on the familiar course</h2>
+        <span>Vermuyden Way comparisons</span>
+      </div>
+      <div class="pace-grid">
+        <article class="pace-card">
+          <span class="pace-label">January baseline</span>
+          <strong>39:44</strong>
+          <p>Average of 10 Jan (39:46) and 24 Jan (39:42).</p>
+        </article>
+        <article class="pace-card pace-card--record">
+          <span class="pace-label">August personal best</span>
+          <strong>34:11</strong>
+          <p>5:33 faster than the January average — about 14%.</p>
+        </article>
+        <article class="pace-card">
+          <span class="pace-label">November check-in</span>
+          <strong>37:00 / 37:27</strong>
+          <p>7 and 14 Nov — 2:17 to 2:44 faster than the January average.</p>
+        </article>
+      </div>
+      <p class="pace-caveat">The overall direction is encouraging, not a straight-line drop. Three tail-walks are included in participation totals, not pace comparisons.</p>
+    </section>
+
+    <div class="lower-grid">
+      <section class="panel volunteer-panel" aria-labelledby="volunteer-heading">
+        <h2 id="volunteer-heading">Volunteer profile · all time</h2>
+        <span class="volunteer-count">9</span>
+        <p>role credits on my parkrun profile</p>
+        <ul class="role-breakdown" aria-label="Volunteer roles">
+          <li><strong>3</strong><span>Marshal</span></li>
+          <li><strong>3</strong><span>Tail Walker</span></li>
+          <li><strong>3</strong><span>Car Park Marshal</span></li>
+        </ul>
+        <div class="dates">3 tail-walk volunteer shifts in 2026</div>
+      </section>
+
+      <section class="panel venue-panel" aria-labelledby="venue-heading">
+        <h2 id="venue-heading">Home course</h2>
+        <strong class="big-stat">22</strong>
+        <p>visits to Vermuyden Way — the familiar route in a year of new places, too.</p>
+      </section>
+
+      <section class="panel runway-panel" aria-labelledby="runway-heading">
+        <h2 id="runway-heading">Bonus miles</h2>
+        <strong class="distance">5.8 km</strong>
+        <p><b>Run the Runway</b><br>21 March · Doncaster · 38:55</p>
+      </section>
+    </div>
+
+    <section class="panel challenge-panel" aria-labelledby="challenge-heading">
+      <div class="section-heading">
+        <h2 id="challenge-heading">The challenge board</h2>
+        <span>Park5K tracker · 26 Dec</span>
+      </div>
+      <div class="challenge-grid" aria-label="Challenge tracker progress">
+        <div class="challenge-metric"><strong>13</strong><span>challenges completed</span></div>
+        <div class="challenge-metric"><strong>2</strong><span>milestones earned</span></div>
+        <div class="challenge-metric"><strong>29/30</strong><span>Bronze Obsessive · runs in 2026</span></div>
+        <div class="challenge-metric"><strong>12/20</strong><span>Tourist · unique venues</span></div>
+      </div>
+      <p class="challenge-highlight"><strong>Latest achievement, 28 November:</strong> Legend of 25 — 25 finishes at Vermuyden Way.</p>
+    </section>
+
+    <div class="course-note">
+      <strong>Boxing Day tourist run:</strong> Ancholme Valley Way, 36:36. That brought the year to eight venues and the profile to 36 parkruns overall.
+      The 29 parkrun visits represent 145 km of event course distance, including the three tail-walks; with Run the Runway, that is 150.8 km of event distance.
+    </div>
+
+    <footer>
+      <div class="source-row">
+        <div class="sources">
+          Sources: <a href="https://www.funkysi1701.com/parkrun/">my parkrun results and volunteer notes</a>,
+            my <a href="https://www.parkrun.org.uk/parkrunner/11453050/">official parkrunner profile</a> (lifetime role totals),
+            the <a href="https://www.parkrun.org.uk/ancholmevalleyway/parkrunner/11453050/">Ancholme Valley Way result</a> (26 December 2026),
+            and my <a href="https://park5k.com/challenge-tracker/A11453050?scrapeRetry=1">Park5K challenge tracker</a>.
+          RaceTrace’s <a href="https://racetrace.world/">public homepage</a> has no personal activity feed, so it was not used for individual stats.
+        </div>
+        <button class="print-button" type="button" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
