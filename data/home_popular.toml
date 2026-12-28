@@ -8,17 +8,17 @@ title = "NDC London 2026"
 url = "/posts/2026/ndc-london-2026/"
 
 [[items]]
+title = "Getting started with OpenTelemetry"
+url = "/posts/2025/getting-started-with-opentelemetry/"
+
+[[items]]
 title = "Merge two Git projects, keep history"
 url = "/posts/2025/merge-two-projects-into-one/"
 
 [[items]]
-title = "Top electricity-consuming devices"
-url = "/posts/2024/top-electricity-devices/"
+title = "Signal Diff CLI for coding agents"
+url = "/posts/2026/signal-diff-cli/"
 
 [[items]]
-title = "Reflecting on 2024, goals for 2025"
-url = "/posts/2024/end-of-year/"
-
-[[items]]
-title = "Automate develop to main pull requests"
-url = "/posts/2024/automatic-pull-requests/"
+title = "Set up Grafana for .NET with Docker"
+url = "/posts/2025/setting-up-grafana/"
