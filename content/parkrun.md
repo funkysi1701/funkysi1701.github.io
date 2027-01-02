@@ -34,11 +34,6 @@ I started parkrun in 2025. The **parkrun results** table below is generated from
   <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 4px;">
     <tr style="vertical-align: bottom; height: 250px;">
       <td style="text-align: center; padding: 5px; position: relative;">
-        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 11px;">37m 58s</div>
-        <div style="background: #2196F3; height: 126px; margin: 0 auto; width: 60px; border-radius: 4px 4px 0 0;"></div>
-        <div style="font-size: 10px; margin-top: 5px;">12 Sep</div>
-      </td>
-      <td style="text-align: center; padding: 5px; position: relative;">
         <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 11px;">38m 18s</div>
         <div style="background: #2196F3; height: 128px; margin: 0 auto; width: 60px; border-radius: 4px 4px 0 0;"></div>
         <div style="font-size: 10px; margin-top: 5px;">26 Sep</div>
@@ -83,6 +78,11 @@ I started parkrun in 2025. The **parkrun results** table below is generated from
         <div style="background: #4CAF50; height: 130px; margin: 0 auto; width: 60px; border-radius: 4px 4px 0 0;"></div>
         <div style="font-size: 10px; margin-top: 5px;">1 Jan</div>
       </td>
+      <td style="text-align: center; padding: 5px; position: relative;">
+        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-weight: bold; font-size: 11px;">39m 47s</div>
+        <div style="background: #2196F3; height: 135px; margin: 0 auto; width: 60px; border-radius: 4px 4px 0 0;"></div>
+        <div style="font-size: 10px; margin-top: 5px;">2 Jan</div>
+      </td>
     </tr>
   </table>
   </div>
@@ -96,6 +96,7 @@ Official 5 km parkrun times from [parkrun.org.uk](https://www.parkrun.org.uk/par
 
 | Event/Run | Date | Location | Results | min/km |
 |-----------|------|----------|---------|--------|
+| Vermuyden Way parkrun | 2 January 2027 | Vermuyden Way | 0h 39m 47s | 07m 57s |
 | Humber Bridge parkrun | 1 January 2027 | Humber Bridge | 0h 38m 37s | 07m 43s |
 
 ### 2026
